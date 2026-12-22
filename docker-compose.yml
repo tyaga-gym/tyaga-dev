@@ -1,0 +1,52 @@
+services:
+  api:
+    image: node:24-bookworm-slim
+    working_dir: /workspace/tyaga-api
+    command: sh -c "npm run preview:server -- --port 8787"
+    ports:
+      - "8787:8787"
+    environment:
+      APP_ENV: local
+      VERIFIER_MODE: ${VERIFIER_MODE:-off}
+      RATTLE_VERIFIER_URL: ${RATTLE_VERIFIER_URL:-http://verifier:8788}
+    volumes:
+      - ../tyaga-api:/workspace/tyaga-api
+      - ../tyaga-core:/workspace/tyaga-core
+      - api_wrangler:/workspace/tyaga-api/.wrangler
+
+  web:
+    image: node:24-bookworm-slim
+    working_dir: /workspace/tyaga-app
+    command: sh -c "npm run dev -- --port 5173"
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+    volumes:
+      - ../tyaga-app:/workspace/tyaga-app
+      - ../tyaga-core:/workspace/tyaga-core
+      - ../tyaga-api:/workspace/tyaga-api
+
+  # Optional Rattle/Go verification sidecar (profile: rattle).
+  # Runs hardened: read-only rootfs, non-root UID, dropped capabilities, memory cap.
+  verifier:
+    profiles: ["rattle"]
+    build:
+      context: ../tyaga-verified-core
+      platforms: ["linux/amd64"]
+    platform: linux/amd64
+    read_only: true
+    user: "10001:10001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: 1.0
+    ports:
+      - "8788:8788"
+    environment:
+      PORT: "8788"
+
+volumes:
+  api_wrangler:

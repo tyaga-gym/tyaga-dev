@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ECO_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
+
+echo "=== 1/4 tyaga-core ==="
+(cd "${ECO_DIR}/tyaga-core" && npm run check:migrations && npm run check:deps && npm run lint && npm run typecheck && npm run typecheck:tests && npm test)
+
+echo "=== 2/4 tyaga-verified-core ==="
+(cd "${ECO_DIR}/tyaga-verified-core" && (cd shim && go vet ./... && go test -race ./... && go build -o ../bin/tyaga-verifier-shim .) && node --experimental-strip-types tests/diff/run.ts)
+
+echo "=== 3/4 tyaga-api ==="
+(cd "${ECO_DIR}/tyaga-api" && npm run check:deps && npm run lint && npm run typecheck && npm run typecheck:tests && npm run build && npm test)
+
+echo "=== 4/4 tyaga-app ==="
+(cd "${ECO_DIR}/tyaga-app" && npm run check:deps && npm run lint && npm run typecheck && npm run typecheck:tests && npm test && npm run build)
+
+echo "ALL ECOSYSTEM CHECKS PASSED."
