@@ -10,7 +10,7 @@ set -euo pipefail
 #   TYAGA_ORG=tyaga-gym VISIBILITY=private ./scripts/publish-org.sh --execute
 
 ORG="${TYAGA_ORG:-tyaga-gym}"
-VISIBILITY="${VISIBILITY:-private}"
+VISIBILITY="${VISIBILITY:-public}"
 MODE="dry-run"
 
 if [[ "${1:-}" == "--execute" ]]; then

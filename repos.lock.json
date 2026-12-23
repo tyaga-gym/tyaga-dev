@@ -2,11 +2,11 @@
   "org": "tyaga-gym",
   "defaultBranch": "main",
   "repos": [
-    { "name": ".github", "dir": "../.github", "visibility": "private", "description": "Org profile, reusable GitHub Actions workflows, templates, and security policy" },
-    { "name": "tyaga-core", "dir": "../tyaga-core", "visibility": "private", "description": "@tyaga-app/core: domain engines, shared contracts, catalog, and D1/SQLite migrations" },
-    { "name": "tyaga-api", "dir": "../tyaga-api", "visibility": "private", "description": "@tyaga-app/api-core: Cloudflare Workers API, D1, Durable Objects, optional Rust verifier shadow adapter" },
-    { "name": "tyaga-app", "dir": "../tyaga-app", "visibility": "private", "description": "Unified React 19 PWA and Capacitor 8 Android client with Playwright E2E" },
-    { "name": "tyaga-verified-core", "dir": "../tyaga-verified-core", "visibility": "private", "description": "Rust wire-v1 verifier worker and fail-closed Go HTTP sidecar (bounded fixed-point subset; not formally proven)" },
-    { "name": "tyaga-dev", "dir": ".", "visibility": "private", "description": "Local ecosystem orchestrator, docker-compose, bootstrap, and org publish scripts" }
+    { "name": ".github", "dir": "../.github", "visibility": "public", "description": "Org profile, reusable GitHub Actions workflows, templates, and security policy" },
+    { "name": "tyaga-core", "dir": "../tyaga-core", "visibility": "public", "description": "@tyaga-app/core: domain engines, shared contracts, catalog, and D1/SQLite migrations" },
+    { "name": "tyaga-api", "dir": "../tyaga-api", "visibility": "public", "description": "@tyaga-app/api-core: Cloudflare Workers API, D1, Durable Objects, optional Rust verifier shadow adapter" },
+    { "name": "tyaga-app", "dir": "../tyaga-app", "visibility": "public", "description": "Unified React 19 PWA and Capacitor 8 Android client with Playwright E2E" },
+    { "name": "tyaga-verified-core", "dir": "../tyaga-verified-core", "visibility": "public", "description": "Rust wire-v1 verifier worker and fail-closed Go HTTP sidecar (bounded fixed-point subset; not formally proven)" },
+    { "name": "tyaga-dev", "dir": ".", "visibility": "public", "description": "Local ecosystem orchestrator, docker-compose, bootstrap, and org publish scripts" }
   ]
 }
