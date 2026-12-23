@@ -20,4 +20,7 @@ echo "=== 3/4 tyaga-api ==="
 echo "=== 4/4 tyaga-app ==="
 (cd "${ECO_DIR}/tyaga-app" && npm run check:deps && npm run lint && npm run typecheck && npm run typecheck:tests && npm test && npm run build)
 
+echo "=== 5/5 end-to-end API <-> Go shim <-> Rust worker smoke ==="
+"${ECO_DIR}/tyaga-api/node_modules/.bin/tsx" "${ECO_DIR}/tyaga-dev/scripts/smoke-api-verifier.mjs"
+
 echo "ALL ECOSYSTEM CHECKS PASSED."

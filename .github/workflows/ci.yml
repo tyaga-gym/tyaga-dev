@@ -19,5 +19,6 @@ jobs:
       - name: Validate shell scripts, repos.lock.json, and Makefile
         run: |
           bash -n scripts/bootstrap.sh scripts/publish-org.sh scripts/verify-all.sh
+          node --check scripts/smoke-api-verifier.mjs
           node -e 'JSON.parse(require("node:fs").readFileSync("repos.lock.json","utf8"))'
-          make -n up-verifier verify-diff
+          make -n up-verifier verify-diff smoke-verifier

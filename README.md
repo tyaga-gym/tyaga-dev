@@ -36,6 +36,7 @@ make up-verifier      # Docker Compose + Rust/Go sidecar (:8788, VERIFIER_MODE=s
 make up-node          # Запуск без Docker (только Node 24)
 make test             # Прогнать все проверки во всех 4 рабочих репо
 make verify-diff      # Собрать Rust worker + Go shim и прогнать 1 024+ differential-кейсов
+make smoke-verifier   # Сквозной smoke: tyaga-api VerifierClient -> Go shim -> Rust worker
 make publish-dry-run  # План создания и публикации всех 6 репо в GitHub Org
 ```
 
@@ -51,7 +52,7 @@ make publish-dry-run  # План создания и публикации все
    ```
 4. Опубликовать все 6 репозиториев:
    ```bash
-   TYAGA_ORG=tyaga-gym VISIBILITY=private ./scripts/publish-org.sh --execute
+   TYAGA_ORG=tyaga-gym VISIBILITY=public ./scripts/publish-org.sh --execute
    ```
-5. **Кросс-репо зависимости в CI:** reusable workflows в `tyaga-gym/.github` делают checkout соседних репо (`tyaga-core`, `tyaga-api`), сохраняя схему `file:../`. Если репозитории приватные, задайте org-секрет `ORG_READ_TOKEN` (fine-grained read-only на `tyaga-core` и `tyaga-api`), чтобы `actions/checkout` мог читать соседние репо. Для публичных репо отдельный токен не нужен.
-6. Настроить branch protection, секреты Android-подписи в `tyaga-gym/tyaga-app` (`TYAGA_KEYSTORE_*`, `TYAGA_SIGNING_CERT_SHA256`, `VITE_CLOUD_URL`), секреты Cloudflare в `tyaga-gym/tyaga-api`. Старый монорепозиторий `princeofscale/tyaga` архивируйте/удаляйте только после переноса/проверки всех правок и issue #29.
+5. **Кросс-репо зависимости в CI:** reusable workflows в `tyaga-gym/.github` делают checkout соседних репо (`tyaga-core`, `tyaga-api`, `tyaga-app`), сохраняя схему `file:../`. Для публичных репо отдельный токен не нужен; для приватных задайте org-секрет `ORG_READ_TOKEN` (fine-grained read-only).
+6. Настроить branch protection/rulesets, секреты Android-подписи в `tyaga-gym/tyaga-app` (`TYAGA_KEYSTORE_*`, `TYAGA_SIGNING_CERT_SHA256`, `VITE_CLOUD_URL` — см. `tyaga-gym/tyaga-app#1`), секреты Cloudflare в `tyaga-gym/tyaga-api`. Старый монорепозиторий `princeofscale/tyaga` заархивирован (issue `#29` перенесён в `tyaga-gym/tyaga-app#1`).

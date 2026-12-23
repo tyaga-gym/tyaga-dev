@@ -1,4 +1,4 @@
-.PHONY: doctor bootstrap up up-verifier up-node test verify-diff publish-dry-run
+.PHONY: doctor bootstrap up up-verifier up-node test verify-diff smoke-verifier publish-dry-run
 
 doctor:
 	@echo "=== Tyaga Ecosystem Doctor ==="
@@ -29,6 +29,9 @@ test:
 
 verify-diff:
 	(cd ../tyaga-verified-core && cargo fmt --manifest-path worker/Cargo.toml --all -- --check && cargo test --manifest-path worker/Cargo.toml --locked && cargo build --manifest-path worker/Cargo.toml --release --locked && (cd shim && go vet ./... && go test -race ./... && go build -o ../bin/tyaga-verifier-shim .) && node tests/diff/run.ts)
+
+smoke-verifier:
+	../tyaga-api/node_modules/.bin/tsx scripts/smoke-api-verifier.mjs
 
 publish-dry-run:
 	./scripts/publish-org.sh --dry-run
