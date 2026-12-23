@@ -1,0 +1,23 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Validate shell scripts, repos.lock.json, and Makefile
+        run: |
+          bash -n scripts/bootstrap.sh scripts/publish-org.sh scripts/verify-all.sh
+          node -e 'JSON.parse(require("node:fs").readFileSync("repos.lock.json","utf8"))'
+          make -n up-verifier verify-diff

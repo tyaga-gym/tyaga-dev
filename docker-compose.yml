@@ -2,13 +2,13 @@ services:
   api:
     image: node:24-bookworm-slim
     working_dir: /workspace/tyaga-api
-    command: sh -c "npm run preview:server -- --port 8787"
+    command: sh -c 'npm run preview:server -- --port 8787 --var "APP_ENV:$$APP_ENV" --var "VERIFIER_MODE:$$VERIFIER_MODE" --var "VERIFIER_URL:$$VERIFIER_URL"'
     ports:
       - "8787:8787"
     environment:
       APP_ENV: local
       VERIFIER_MODE: ${VERIFIER_MODE:-off}
-      RATTLE_VERIFIER_URL: ${RATTLE_VERIFIER_URL:-http://verifier:8788}
+      VERIFIER_URL: ${VERIFIER_URL:-http://verifier:8788}
     volumes:
       - ../tyaga-api:/workspace/tyaga-api
       - ../tyaga-core:/workspace/tyaga-core
@@ -27,10 +27,10 @@ services:
       - ../tyaga-core:/workspace/tyaga-core
       - ../tyaga-api:/workspace/tyaga-api
 
-  # Optional Rattle/Go verification sidecar (profile: rattle).
+  # Optional Rust/Go verification sidecar (profile: verifier).
   # Runs hardened: read-only rootfs, non-root UID, dropped capabilities, memory cap.
   verifier:
-    profiles: ["rattle"]
+    profiles: ["verifier"]
     build:
       context: ../tyaga-verified-core
       platforms: ["linux/amd64"]
@@ -47,6 +47,7 @@ services:
       - "8788:8788"
     environment:
       PORT: "8788"
+      VERIFIER_WORKER_BIN: /usr/local/bin/tyaga-verifier-worker
 
 volumes:
   api_wrangler:
