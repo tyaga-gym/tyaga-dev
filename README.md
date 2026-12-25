@@ -56,3 +56,6 @@ make publish-dry-run  # План создания и публикации все
    ```
 5. **Кросс-репо зависимости в CI:** reusable workflows в `tyaga-gym/.github` делают checkout соседних репо (`tyaga-core`, `tyaga-api`, `tyaga-app`), сохраняя схему `file:../`. Для публичных репо отдельный токен не нужен; для приватных задайте org-секрет `ORG_READ_TOKEN` (fine-grained read-only).
 6. Настроить branch protection/rulesets, секреты Android-подписи в `tyaga-gym/tyaga-app` (`TYAGA_KEYSTORE_*`, `TYAGA_SIGNING_CERT_SHA256`, `VITE_CLOUD_URL` — см. `tyaga-gym/tyaga-app#1`), секреты Cloudflare в `tyaga-gym/tyaga-api`. Старый монорепозиторий `princeofscale/tyaga` заархивирован (issue `#29` перенесён в `tyaga-gym/tyaga-app#1`).
+
+## Лицензия
+Распространяется по **MIT + NO CLAUDE License (`MITNC-1.0`)** — см. [`LICENSE`](LICENSE).
