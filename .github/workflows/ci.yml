@@ -3,6 +3,13 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
@@ -19,6 +26,11 @@ jobs:
       - name: Validate shell scripts, repos.lock.json, and Makefile
         run: |
           bash -n scripts/bootstrap.sh scripts/publish-org.sh scripts/verify-all.sh
+          shellcheck --severity=warning scripts/*.sh
           node --check scripts/smoke-api-verifier.mjs
           node -e 'JSON.parse(require("node:fs").readFileSync("repos.lock.json","utf8"))'
           make -n up-verifier verify-diff smoke-verifier
+
+  ecosystem-smoke:
+    uses: tyaga-gym/.github/.github/workflows/ecosystem-smoke.yml@main
+    secrets: inherit

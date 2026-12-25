@@ -8,6 +8,7 @@ doctor:
 	@command -v cargo >/dev/null && cargo --version || echo "MISSING: cargo (needed for verifier worker)"
 	@command -v rustc >/dev/null && rustc --version || echo "MISSING: rustc (needed for verifier worker)"
 	@command -v go >/dev/null && go version || echo "MISSING: go (needed for verifier shim)"
+	@(command -v lake >/dev/null && lake --version) || ([ -x "$$HOME/.elan/bin/lake" ] && "$$HOME/.elan/bin/lake" --version) || echo "OPTIONAL MISSING: lake (Lean 4 proofs)"
 	@command -v docker >/dev/null && docker --version || echo "OPTIONAL MISSING: docker"
 	@command -v git-filter-repo >/dev/null && git-filter-repo --version || echo "OPTIONAL MISSING: git-filter-repo"
 
