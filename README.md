@@ -10,11 +10,13 @@ flowchart LR
   App -.->|"offline handleApi"| API
   API --> Core["tyaga-core (BiomechanicalVerifier INV-01..15)"]
   API -.->|"optional shadow (waitUntil, off|shadow)"| Shim["tyaga-verified-core / Go HTTP shim (:8788)"]
-  Shim -->|"wire-v1 stdin/stdout (rust-v1)"| Worker["tyaga-verified-core / Rust CLI worker"]
+  Shim -->|"wire-v1 / wire-v2 (--daemon pool)"| Worker["tyaga-verified-core / Rust CLI worker"]
+  Lean["Lean 4 v4.37.1 (49 theorems, tyaga-lean-oracle)"] -.->|"3-Way Diff & DRT"| Worker
+  Lean -.->|"3-Way Diff & DRT"| Core
 ```
 
 - **Авторитетный верификатор:** TypeScript `BiomechanicalVerifier` в `tyaga-core`.
-- **Sidecar (`tyaga-verified-core`):** опциональная shadow-проверка ограниченной проекции (3 угла, 1 пара антагонистов, 1 мышца). Модульные и differential-тесты **не являются формальным доказательством**.
+- **Sidecar (`tyaga-verified-core`):** опциональная shadow-проверка (`VERIFIER_MODE=off|shadow`, `POST /v2/verify`), продублированная в Rust CLI (`wire-v1`/`wire-v2`) и формализованная в Lean 4 (`49` доказанных теорем без `sorry`/`admit`). Модульные и differential-тесты (`tests/diff/run.ts`, `tests/diff/lean-oracle.ts`) не заменяют аудит безопасности или инфраструктуры.
 
 ## Карта репозиториев (1 репо = 1 зона ответственности)
 
@@ -24,7 +26,7 @@ flowchart LR
 | `tyaga-core` | Доменная логика, типы, валидаторы, каталог упражнений, схема и SQL-миграции (`@tyaga-app/core`) | TypeScript 5.9, Drizzle ORM |
 | `tyaga-api` | Cloudflare Workers API, D1, Durable Objects, Web Push, shadow-адаптер (`@tyaga-app/api-core`) | CF Workers, TypeScript, esbuild |
 | `tyaga-app` | Единый React/PWA/Android клиент (Capacitor 8) и Playwright E2E | React 19, Vite 6, Java 21 |
-| `tyaga-verified-core` | Dependency-free Rust wire-v1 worker (`rust-v1`) + fail-closed Go HTTP-shim | Rust, Go |
+| `tyaga-verified-core` | Lean 4 доказательства (`49` теорем, `0 sorry`), dependency-free Rust CLI (`wire-v1`/`v2`), fail-closed Go HTTP-shim, diff-оракулы | Lean 4, Rust, Go |
 | `tyaga-dev` | Локальный оркестратор (`docker-compose.yml`, `Makefile`, `repos.lock.json`, скрипты) | Docker Compose, Bash, Make |
 | `agents` | Единые инструкции для ИИ-агентов (`AGENTS.md`, симлинк в корень workspace) | Markdown |
 | `docs` | Реестр исследований (`INDEX.md`), Deep Research промпты/отчёты, спецификации домена | Markdown |
@@ -37,7 +39,7 @@ make up               # Docker Compose: api (:8787) + web (:5173), VERIFIER_MODE
 make up-verifier      # Docker Compose + Rust/Go sidecar (:8788, VERIFIER_MODE=shadow)
 make up-node          # Запуск без Docker (только Node 24)
 make test             # Прогнать все проверки во всех 4 рабочих репо
-make verify-diff      # Собрать Rust worker + Go shim и прогнать 1 024+ differential-кейсов
+make verify-diff      # Собрать Rust worker + Go shim и прогнать 2 048 differential-кейсов
 make smoke-verifier   # Сквозной smoke: tyaga-api VerifierClient -> Go shim -> Rust worker
 make publish-dry-run  # План создания и публикации всех 6 репо в GitHub Org
 ```
