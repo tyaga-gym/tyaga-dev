@@ -1,6 +1,6 @@
 # `tyaga-dev`
 
-Meta-репозиторий оркестрации полирепо-экосистемы `@tyaga-gym` (`tyaga-core`, `tyaga-api`, `tyaga-app`, `tyaga-verified-core`, `.github`).
+Meta-репозиторий оркестрации полирепо-экосистемы `@tyaga-gym` (`tyaga-core`, `tyaga-api`, `tyaga-app`, `tyaga-verified-core`, `.github`, `agents`, `docs`).
 
 ## Архитектура
 
@@ -26,6 +26,8 @@ flowchart LR
 | `tyaga-app` | Единый React/PWA/Android клиент (Capacitor 8) и Playwright E2E | React 19, Vite 6, Java 21 |
 | `tyaga-verified-core` | Dependency-free Rust wire-v1 worker (`rust-v1`) + fail-closed Go HTTP-shim | Rust, Go |
 | `tyaga-dev` | Локальный оркестратор (`docker-compose.yml`, `Makefile`, `repos.lock.json`, скрипты) | Docker Compose, Bash, Make |
+| `agents` | Единые инструкции для ИИ-агентов (`AGENTS.md`, симлинк в корень workspace) | Markdown |
+| `docs` | Реестр исследований (`INDEX.md`), Deep Research промпты/отчёты, спецификации домена | Markdown |
 
 ## Быстрый старт
 ```bash

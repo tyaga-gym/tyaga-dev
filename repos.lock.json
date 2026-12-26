@@ -7,6 +7,8 @@
     { "name": "tyaga-api", "dir": "../tyaga-api", "visibility": "public", "description": "@tyaga-app/api-core: Cloudflare Workers API, D1, Durable Objects, optional Rust verifier shadow adapter" },
     { "name": "tyaga-app", "dir": "../tyaga-app", "visibility": "public", "description": "Unified React 19 PWA and Capacitor 8 Android client with Playwright E2E" },
     { "name": "tyaga-verified-core", "dir": "../tyaga-verified-core", "visibility": "public", "description": "Rust wire-v1 verifier worker and fail-closed Go HTTP sidecar (bounded fixed-point subset; not formally proven)" },
-    { "name": "tyaga-dev", "dir": ".", "visibility": "public", "description": "Local ecosystem orchestrator, docker-compose, bootstrap, and org publish scripts" }
+    { "name": "tyaga-dev", "dir": ".", "visibility": "public", "description": "Local ecosystem orchestrator, docker-compose, bootstrap, and org publish scripts" },
+    { "name": "agents", "dir": "../agents", "visibility": "public", "description": "Canonical AGENTS.md operating rules for AI coding agents across @tyaga-gym polyrepos" },
+    { "name": "docs", "dir": "../docs", "visibility": "public", "description": "Master research index (INDEX.md), Deep Research prompts/reports, biomechanics/DUP specs, and calibration experiments" }
   ]
 }

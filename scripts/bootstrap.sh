@@ -42,4 +42,9 @@ else
   echo "WARNING: go not found; skipping Go shim build." >&2
 fi
 
+if [[ -f "${ECO_DIR}/agents/AGENTS.md" ]]; then
+  ln -sfn agents/AGENTS.md "${ECO_DIR}/AGENTS.md"
+  echo "Linked ${ECO_DIR}/AGENTS.md -> agents/AGENTS.md"
+fi
+
 echo "Bootstrap complete."
